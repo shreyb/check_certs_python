@@ -21,7 +21,10 @@ def main():
     # Find out path of cert
     c = os.getcwd()
 
-    filename = pathlib.Path(c) / "certs" / f"{args.accountname}.cert" if args.accountname else pathlib.Path(args.filename)
+    filename = ( pathlib.Path(c) / "certs" / f"{args.accountname}.cert"
+            if args.accountname
+            else pathlib.Path(args.filename)
+            )
 
     if not filename.exists():
         raise Exception(f"Cert file {filename} doesn't exist")
@@ -30,7 +33,14 @@ def main():
 
     # Run command
     try:
-        out = subprocess.run(["openssl", "x509", "-in", str(filename), "-noout", "-subject", "-dates", "-nameopt", "compat"], capture_output=True, encoding='utf-8', check=True)
+        out = subprocess.run(["openssl",
+            "x509",
+            "-in", str(filename),
+            "-noout",
+            "-subject",
+            "-dates",
+            "-nameopt", "compat"
+            ], capture_output=True, encoding='utf-8', check=True)
         print(out.stdout)
     except CalledProcessError as e:
         print(f"Error running command: {e}")
